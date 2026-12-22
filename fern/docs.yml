@@ -79,7 +79,7 @@ logo:
   light: ./assets/logo-light.svg
   dark: ./assets/logo-dark.svg
   height: 28
-  href: https://www.merchante.com/
+  href: /welcome
 colors:
   accent-primary:
     light: "#1F8F6B"
