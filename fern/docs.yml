@@ -1,0 +1,120 @@
+instances:
+  - url: https://merchante.docs.buildwithfern.com
+title: MerchantE Developer Center
+navigation:
+  - page: Welcome
+    path: pages/welcome.mdx
+  - page: Quickstart
+    path: pages/quickstart.mdx
+  - page: API guides
+    path: pages/guides.mdx
+    slug: guides
+  - section: Guides
+    slug: guides
+    contents:
+      - page: Payment Gateway API Guide
+        path: pages/guides/payment-gateway-api-spec.mdx
+        slug: payment-gateway-api-spec
+      - page: Payment Gateway ACH API Guide
+        path: pages/guides/ach-pg-api-spec.mdx
+        slug: ach-pg-api-spec
+      - page: Reporting API Guide
+        path: pages/guides/reporting-api-spec.mdx
+        slug: reporting-api-spec
+      - page: Account Updater API Guide
+        path: pages/guides/account-updater-api-spec.mdx
+        slug: account-updater-api-spec
+      - page: Batch Processing API Guide
+        path: pages/guides/batch-processing-api-spec.mdx
+        slug: batch-processing-api-spec
+      - page: Partner to Portal API Guide
+        path: pages/guides/partner-to-portal-api-spec.mdx
+        slug: partner-to-portal-api-spec
+      - page: Split Funding API Guide
+        path: pages/guides/split-funding-api-spec.mdx
+        slug: split-funding-api-spec
+      - page: Sub-Merchant API Guide
+        path: pages/guides/submerchant-api-spec.mdx
+        slug: submerchant-api-spec
+  - section: API reference
+    slug: api-reference
+    path: pages/api-reference.mdx
+    contents:
+      - api: Payment Gateway API
+        api-name: payment-gateway
+        slug: payment-gateway
+        specs:
+          - type: openapi
+            path: ./specs/payment-gateway.yml
+      - api: Account Updater API
+        api-name: account-updater
+        slug: account-updater
+        specs:
+          - type: openapi
+            path: ./specs/account-updater.yml
+      - api: Batch Processing API
+        api-name: batch-processing
+        slug: batch-processing
+        specs:
+          - type: openapi
+            path: ./specs/batch-processing.yml
+      - api: Partner Portal API
+        api-name: partner-portal
+        slug: partner-portal
+        specs:
+          - type: openapi
+            path: ./specs/partner-portal.yml
+      - api: Split Funding API
+        api-name: split-funding
+        slug: split-funding
+        specs:
+          - type: openapi
+            path: ./specs/split-funding.yml
+favicon: ./assets/favicon.svg
+logo:
+  light: ./assets/logo-light.svg
+  dark: ./assets/logo-dark.svg
+  height: 28
+  href: https://www.merchante.com/
+colors:
+  accent-primary:
+    light: "#1F8F6B"
+    dark: "#80FFBF"
+  background:
+    light: "#F5F7FA"
+    dark: "#05080D"
+navbar-links:
+  - type: minimal
+    text: Support
+    href: https://www.merchante.com/support
+  - type: filled
+    text: About MerchantE
+    href: https://www.merchante.com/
+footer-links:
+  linkedin: https://linkedin.com/company/merchante
+typography:
+  bodyFont:
+    name: DM Sans
+    paths:
+      - path: ./assets/fonts/DMSans-Regular.ttf
+        weight: 400
+        style: normal
+      - path: ./assets/fonts/DMSans-Medium.ttf
+        weight: 500
+        style: normal
+      - path: ./assets/fonts/DMSans-Bold.ttf
+        weight: 700
+        style: normal
+  headingsFont:
+    name: DM Sans
+    paths:
+      - path: ./assets/fonts/DMSans-Medium.ttf
+        weight: 500
+        style: normal
+      - path: ./assets/fonts/DMSans-Bold.ttf
+        weight: 700
+        style: normal
+css:
+  - ./assets/style.css
+  - ./assets/guide-tiles.css
+  - ./assets/hero-buttons.css
