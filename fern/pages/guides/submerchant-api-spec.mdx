@@ -65,9 +65,9 @@ For a request to be successfully received by MerchantE, it must adhere to the fo
 
 1. "Get Auth Token" Request Method containing the provisioned Salesforce username and password is sent via the URL to generate an access token.
 
-**Note:** Auth token is valid for 24 hours.
+   **Note:** Auth token is valid for 24 hours.
 
-1. The access token must be passed as Type: ```OATH 2.0``` with the authorization header in the create/update POST requests to the production endpoint.
+2. The access token must be passed as Type: ```OAuth 2.0``` with the authorization header in the create/update POST requests to the production endpoint.
 
 ### Request Parameters
 
