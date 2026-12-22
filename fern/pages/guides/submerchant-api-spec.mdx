@@ -27,7 +27,7 @@ MechantE offers two options for PayFacs depending on the underwriting provider. 
 
 1. **Wholesale PayFac (WP)** - The Payment Facilitator provides outside underwriting. This is normally done in conjunction with a sponsor bank.
 
-{/* TODO restore image: media/image3.png (no alt) */}
+![Decision tree showing how a PayFac is classified as Wholesale PayFac or PayFac-as-a-Service, depending on whether MerchantE underwrites, with merchant applications and sub-merchants under each](../../assets/images/sub-merchant/submerch_image3.png)
 
 ## Getting Started
 
@@ -41,7 +41,7 @@ To get started using the MerchantE Sub-Merchant API, you must set up a PayFac ac
 
 - Business Checking Account
 
-{/* TODO restore image: media/image4.png (no alt) */}
+![PayFac account hierarchy: the PayFac (Account) with its Merchant (Opportunity), Merchant Primary Contact, and Business Checking Account](../../assets/images/sub-merchant/submerch_image4.png)
 
 ## Certification
 
@@ -51,11 +51,11 @@ Prior to utilizing the Sub-Merchant API in production, you must complete a certi
 
 MerchantE's PayFac-as-a-Service (PaaS) and Wholesale PayFac (WP) service offer several payment options depending on your needs. Aggregate Net Funding (ANF) allows you to have deposits combined into a single deposit from each card brand to minimize the number of Automated Clearing House (ACH) transactions needed to process your deposits. Enabling this feature will create one entry for Visa and Master, one entry for Discover, and one entry for American Express. This will greatly simplify your record keeping and reconciliation process.
 
-{/* TODO restore image: media/image5.png (no alt) */}
+![Payment flow from sub-merchants through the PayFac to MerchantE, card brand settlement, and Aggregate Net Funding ACH returns](../../assets/images/sub-merchant/submerch_image5.png)
 
 You can check to see if Aggregate Net Funding has been enabled by checking the Association entry in the Business Portal. The Association ID can be identified by searching using the Merchant information. The Agg Net Funding cell will reflect the status of Aggregate Net Funding. The results of the aggregated transaction will be reflected in the Bank Reconciliation Report and the Daily Interchange Report.
 
-{/* TODO restore image: media/image6.png (no alt) */}
+![Association entry in the Business Portal showing the Agg Net Funding setting](../../assets/images/sub-merchant/submerch_image6.png)
 
 To enable Aggregate Net Funding, contact [Customer Service](mailto:help@merchante.com).
 
