@@ -84,3 +84,30 @@ html.dark:has(link[rel="canonical"][href$="/welcome"]) .fern-page-heading,
 .dark html:has(link[rel="canonical"][href$="/welcome"]) .fern-page-heading {
   color: #80FFBF;
 }
+
+/* Payment Gateway guides: smaller title so it stays on one line. */
+html:has(link[rel="canonical"][href$="/guides/payment-gateway-api-spec"]) .fern-page-heading,
+html:has(link[rel="canonical"][href$="/guides/ach-pg-api-spec"]) .fern-page-heading {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+/* Page titles on guides, quickstart, and the Guides / API reference landing pages:
+   same colors as the welcome page title. Light: near-black, dark: brand mint. */
+html:has(:is(
+  link[rel="canonical"][href*="/guides/"],
+  link[rel="canonical"][href$="/guides"],
+  link[rel="canonical"][href$="/quickstart"],
+  link[rel="canonical"][href$="/api-reference"]
+)) .fern-page-heading {
+  color: #05080D;
+}
+html.dark:has(:is(
+  link[rel="canonical"][href*="/guides/"],
+  link[rel="canonical"][href$="/guides"],
+  link[rel="canonical"][href$="/quickstart"],
+  link[rel="canonical"][href$="/api-reference"]
+)) .fern-page-heading {
+  color: #80FFBF;
+}

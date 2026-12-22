@@ -40,7 +40,7 @@ navigation:
       - page: Sub-Merchant API Guide
         path: pages/guides/submerchant-api-spec.mdx
         slug: submerchant-api-spec
-  - section: API Reference
+  - section: API reference
     slug: api-reference
     path: pages/api-reference.mdx
     contents:
