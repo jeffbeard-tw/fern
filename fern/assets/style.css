@@ -68,3 +68,19 @@
   color: rgb(212 212 216);
 }
 
+
+/* Welcome page: keep the title "MerchantE Developer Center" on one line. */
+html:has(link[rel="canonical"][href$="/welcome"]) .fern-page-heading {
+  font-size: clamp(1.375rem, 4.5vw, 1.875rem);
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+/* Welcome page: title uses the same colors as the page's h2 headings. */
+html:has(link[rel="canonical"][href$="/welcome"]) .fern-page-heading {
+  color: #05080D;
+}
+html.dark:has(link[rel="canonical"][href$="/welcome"]) .fern-page-heading,
+.dark html:has(link[rel="canonical"][href$="/welcome"]) .fern-page-heading {
+  color: #80FFBF;
+}

@@ -9,6 +9,9 @@ navigation:
   - page: API guides
     path: pages/guides.mdx
     slug: guides
+  - page: API reference
+    path: pages/api-reference.mdx
+    slug: api-reference
   - section: Guides
     slug: guides
     contents:
@@ -36,9 +39,8 @@ navigation:
       - page: Sub-Merchant API Guide
         path: pages/guides/submerchant-api-spec.mdx
         slug: submerchant-api-spec
-  - section: API reference
+  - section: API Reference
     slug: api-reference
-    path: pages/api-reference.mdx
     contents:
       - api: Payment Gateway API
         api-name: payment-gateway
