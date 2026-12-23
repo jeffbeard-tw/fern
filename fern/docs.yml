@@ -1,5 +1,6 @@
 instances:
   - url: https://merchante.docs.buildwithfern.com
+    custom-domain: developer.merchante.com
 title: MerchantE Developer Center
 navigation:
   - page: Welcome
