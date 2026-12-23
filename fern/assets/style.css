@@ -147,3 +147,8 @@ html.dark:has(:is(
     word-break: break-word;
   }
 }
+
+/* Download PDF and YAML page: white procedure titles (dark mode) to contrast with the screenshots. */
+html.dark:has(link[rel="canonical"][href$="/download-pdf-and-yaml"]) .fern-prose h2 {
+  color: #FFFFFF;
+}

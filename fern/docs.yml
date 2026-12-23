@@ -13,7 +13,7 @@ navigation:
     path: pages/api-reference.mdx
     slug: api-reference
   - page: Download PDF and YAML
-    path: pages/download-pdf-and-yaml.md
+    path: pages/download-pdf-and-yaml.mdx
     slug: download-pdf-and-yaml
   - section: Guides
     slug: guides

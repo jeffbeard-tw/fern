@@ -2,10 +2,9 @@
 title: "Payment Gateway API Guide"
 ---
 
-
 The MerchantE by Omise Payment Gateway API lets merchants and resellers process live credit card transactions.
 
-## Credit Card Processing
+### Credit Card Processing
 
 Processing a payment through the API involves two key steps:
 
@@ -28,7 +27,7 @@ Other merchants might need to wait for an item to ship before billing
 the customer. Those merchants can authorize a payment and then mark it
 for capture only after the item ships.
 
-## Card on File
+### Card on File
 
 Card on File fields are required for merchants to store card information
 securely through the MerchantE Payment Gateway API. This is also
@@ -44,7 +43,7 @@ payment credential that is linked to the card number. The merchant is
 only required to follow the stored credential framework when they are
 storing the credentials for use on future purchases.
 
-## Settlement
+### Settlement
 
 Each day, at a time chosen by the merchant, all approved transactions
 are marked for capture and automatically settled. If not set by
@@ -57,7 +56,7 @@ practice is to settle transactions within seven days of the
 authorization. To settle a transaction after seven days, authorize a new
 transaction and void the original one.
 
-### Settlement Amounts
+#### Settlement Amounts
 
 You cannot settle a transaction for more than the authorized amount
 unless the merchant type allows tips. Merchants allowed to add tips
@@ -77,7 +76,7 @@ partial authorization reversal, which means that part of the original
 request is cancelled. The amount of time it takes for the canceled
 amount to be returned to the customer varies by bank.
 
-## International Processing and Currency
+### International Processing and Currency
 
 Contact your MerchantE representative to have your account approved for:
 
@@ -89,22 +88,22 @@ MerchantE Foreign Currency Exchange (FX) supports Visa, Mastercard, and American
 
 By default, the system uses United States Dollars (currency_code=840). For additional currency codes, see [ISO‑4217‑Currency‑Codes](https://www.iso.org/iso-4217-currency-codes.html).
 
-### Payment Gateway BlueSnap Transactions
+#### Payment Gateway BlueSnap Transactions
 
 | **Name** | **Transaction Types** | **Description** |
 | ------------------------------ | -------------------------------------------------- | ------------------------------------------------------------ |
 | 3DS Authentication | 3DT | This transaction type is sent to BlueSnap to obtain 3DS Payment token. This transaction is sent with the card number and expiration date. |
 
-### BlueSnap Fields
+#### BlueSnap Fields
 
 | **Field** | **Description** | **Required** | **Example** | **Transaction Types** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | fraud_session_id | Required for all non-MOTO BlueSnap international transactions. Unique ID of the shopper whose device fingerprint information was collected on the checkout page. For more information, see [transactionFraudInfo](https://developers.bluesnap.com/v8976-JSON/reference/transaction-fraud-info). | Conditional | fbcc094208f54c0e974d56875c73af7a | Card Present Sale, Card Not Present Sale, Card Present, Pre-Authorization, Re-Authorization | AN (32) |
 | threed_secure_referenceId | Required for 3DS transactions. Sent by merchant to Payment Gateway after activating BlueSnap 3DS Token. This field is returned by a 3DT transaction and sent to BlueSnap as part of Pre-Authorization, Settle, and Sale transactions. | Conditional |  | Sale, Settle, Pre-Authorization | AN |
 
-## Risk Management and Security
+### Risk Management and Security
 
-### Address Verification Service (AVS)
+#### Address Verification Service (AVS)
 
 The Address Verification Service lets merchants submit customer
 information, generally the billing address and ZIP code, in the
@@ -121,7 +120,7 @@ transactions for the best possible Interchange rate. You can use this
 service by submitting cardholder_street_address and cardholder_zip
 request fields. The response is available in the avs_result field.
 
-### Cardholder Verification Codes
+#### Cardholder Verification Codes
 
 Each card issuer puts a three or four-digit security code on its card,
 though the companies use different names for the code.
@@ -140,14 +139,14 @@ occurs. The security code for a credit card cannot be saved after a
 transaction is authorized. You can use this service by submitting a cvv2
 request field. The response is available in the cvv2_result field.
 
-### Store Card
+#### Store Card
 
 Merchants can securely store a cardholder account number and receive a
 32-character Globally Unique Identifier to use in its place. The
 ```transaction_id``` in the response from the Store Card request becomes the
 customer's `card_id`.
 
-### Commercial and Purchase Card Extended Data
+#### Commercial and Purchase Card Extended Data
 
 Commercial and Purchase card requests may require additional information
 like purchase order or tax amount. Submitting this information is
@@ -156,7 +155,7 @@ rate. Find additional information about commercial and purchase cards in
 the Commercial and Purchase Cards request section and the Level 3
 Processing section.
 
-### Dynamic Doing Business As (DBA)
+#### Dynamic Doing Business As (DBA)
 
 The use of Dynamic Doing Business As (DBA) requires MerchantE Risk approval. For approval, make a [Sales Engineering support request](https://merchante.atlassian.net/servicedesk/customer/portal/12/create/101).
 
@@ -166,7 +165,7 @@ feature and provide a static prefix value of 3, 7, or 12 characters to
 be set in the merchant profile. If the merchant profile is not allowed
 to include this prefix, the Merchant DBA value will be used.
 
-#### DBA Fields
+##### DBA Fields
 
 | **Name** | **Description** | **Required** | **Type** | **Comments** |
 | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -178,12 +177,12 @@ to include this prefix, the Merchant DBA value will be used.
 | merchant_state | Merchant state | Optional | AN (3) |  |
 | merchant_zip | Merchant zip | Optional | AN (9) |  |
 
-## Security Obligations
+### Security Obligations
 
 Both merchants and resellers have security obligations that must be
 satisfied in order to process with MerchantE.
 
-### Merchants
+#### Merchants
 
 Merchants who choose to accept credit card payments must follow the
 Payment Card Industry Data Security Standards. For example, some fields
@@ -200,14 +199,14 @@ process API requests and responses. For example, merchants should use
 HTTPS protocol and POST requests on a network following SSL/TLS
 standards.
 
-### Resellers
+#### Resellers
 
 Resellers must be certified in Payment Application Data Security
 Standards (PA-DSS). Merchants who act both as merchants and as resellers
 need to follow PCI and PA-DSS requirements. Contact your MerchantE
 representation for more information about reseller certification.
 
-## Zero Value Account Verification Service (ZVAV)
+### Zero Value Account Verification Service (ZVAV)
 
 American Express is introducing a Zero Value Account Verification
 Service (ZVAV). This service allows a merchant to validate the
@@ -220,9 +219,9 @@ the result of the AAV or CID inquiry. Or they can initiate a
 verification-only transaction without the AAV or CID and still receive
 the ZVAV card status results.
 
-# Card Brand Processing Considerations
+## Card Brand Processing Considerations
 
-## Card on File/Tokenization
+### Card on File/Tokenization
 
 Although various card brands may have different requirements for storing
 payment credentials, the current specifications included in this
@@ -255,9 +254,9 @@ issuing bank is notified that the merchant will be storing the card
 credentials and using them to process additional transactions in the
 future.
 
-## Initial Card on File Transaction (COF)
+### Initial Card on File Transaction (COF)
 
-### COF Request Fields
+#### COF Request Fields
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -282,13 +281,13 @@ future.
 
 **Note:** * Fields added for the Visa Digital Commerce Authentication Program.
 
-## Initial Permanent Token Request
+### Initial Permanent Token Request
 
 Permanent Tokens are created by including `store_card=y` in an
 authorization request. The transaction response will include the value
 of the permanent token. Permanent tokens do not expire and can be used as many times as needed.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -306,7 +305,7 @@ profile_key=xxx&profile_id=yyy&card_number=484718xxxxxx6649&
 card_exp_date=06/27&cvv2=123&transaction_amount=1.00&transaction_type=D&
 account_data_source=y&store_card=Y&cardholder_street_address=2201
 ```
-### Response
+#### Response
 
 ```text
 transaction_id=1e5ded8772bb3e98abba30923a54ddec
@@ -319,15 +318,15 @@ transaction_id=1e5ded8772bb3e98abba30923a54ddec
 
 **Note:** The card ID is the permanent token generated when you include `store_card=y` in the request.
 
-## Initial Temporary Token Request
+### Initial Temporary Token Request
 
 The `transaction_id` in this response becomes the card_id for this card.
 Temporary tokens expire after a single use in an authorization request
 or 30 minutes after creation, if unused.
 
-## Cardholder-Initiated Transaction (CIT)
+### Cardholder-Initiated Transaction (CIT)
 
-### CIT Request Fields
+#### CIT Request Fields
 
 | **Field** | **Description** | **Required** | **Indicator Value / Definition** | **Type** |
 | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -336,11 +335,11 @@ or 30 minutes after creation, if unused.
 | card_on_file | Transaction is card on file. (Include `card_on_file=Y` on subsequent temporary token sales with CIT.) | Conditional | Y or N (default) | AN (1) |
 
 
-## CIT Temporary Token Sale Request Sample
+### CIT Temporary Token Sale Request Sample
 
 Temporary tokens are good for 30 minutes and can only be used once.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -366,7 +365,7 @@ profile_id=yyy
 &cit_mit_indicator=C101
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=9eefeab4426c37328afd41d3b4fb0357
@@ -376,9 +375,9 @@ transaction_id=9eefeab4426c37328afd41d3b4fb0357
 &auth_code=T84231
 ```
 
-## CIT Permanent Token Sale Request Sample
+### CIT Permanent Token Sale Request Sample
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -402,7 +401,7 @@ profile_id=yyy
 &cit_mit_indicator=C104
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=b5fa9301640a39dd9d922f1b5d280ee8
@@ -412,9 +411,9 @@ transaction_id=b5fa9301640a39dd9d922f1b5d280ee8
 &auth_code=T84264
 ```
 
-## CIT COF with Card_number Request Sample
+### CIT COF with Card_number Request Sample
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -440,7 +439,7 @@ profile_id=yyy
 &cit_mit_indicator=C101
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=4d7b56e3107335999c4107aabefa3014
@@ -450,9 +449,9 @@ transaction_id=4d7b56e3107335999c4107aabefa3014
 &auth_code=T40330
 ```
 
-## CIT Subsequent COF With Card_id Request For Recurring Sample
+### CIT Subsequent COF With Card_id Request For Recurring Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -467,7 +466,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=b88918d8aa5733feaf9e86ff30410e93
@@ -477,9 +476,9 @@ transaction_id=b88918d8aa5733feaf9e86ff30410e93
 &auth_code=T4636H
 ```
 
-## CIT Subsequent COF With Card_id Request For Installments Sample
+### CIT Subsequent COF With Card_id Request For Installments Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -496,7 +495,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=45fcf7051475322c8135abd9cb79bb9e
@@ -507,9 +506,9 @@ transaction_id=45fcf7051475322c8135abd9cb79bb9e
 ```
 
 
-## CIT Subsequent COF With Card-id Request With MOTO E-COMM 7 Sample
+### CIT Subsequent COF With Card-id Request With MOTO E-COMM 7 Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -525,7 +524,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=fe9d089026763613a4fa75d80e8c736c
@@ -536,9 +535,9 @@ transaction_id=fe9d089026763613a4fa75d80e8c736c
 ```
 
 
-## CIT Subsequent COF With Card_number Request For Recurring Sample
+### CIT Subsequent COF With Card_number Request For Recurring Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -555,7 +554,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d2e3f6856b253d72830496b83c3cdce5
@@ -565,9 +564,9 @@ transaction_id=d2e3f6856b253d72830496b83c3cdce5
 &auth_code=T2845H
 ```
 
-## CIT Subsequent COF With Card_number Request For Installment Sample
+### CIT Subsequent COF With Card_number Request For Installment Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -585,7 +584,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d2e3f6856b253d72830496b83c3cdce5
@@ -595,9 +594,9 @@ transaction_id=d2e3f6856b253d72830496b83c3cdce5
 &auth_code=T2845H
 ```
 
-## Merchant-Initiated Transaction (MIT)
+### Merchant-Initiated Transaction (MIT)
 
-## MIT Indicators Table
+### MIT Indicators Table
 
 | **Field** | **Description** | **Required** | **Indicator Value / Definition** | **Type** |
 | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -615,11 +614,11 @@ transaction_id=d2e3f6856b253d72830496b83c3cdce5
 | card_on_file | Transaction is card on file. (Include `card_on_file=Y` on subsequent temporary and permanent token sales and on file sales using a card number with MIT.) | Conditional | Y or N (default) | AN (1) |
 | merchant_initiated | Transaction is merchant-initiated. (Include `merchant_initiated=Y` on subsequent temporary token sales and on file sales using a card number with MIT.) | Conditional | Y or N (default) | AN (1) |
 
-### Temporary Token Sale with MIT Sample
+#### Temporary Token Sale with MIT Sample
 
 Temporary tokens are good for 30 minutes and can only be used once.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -645,7 +644,7 @@ profile_id=yyy
 &cit_mit_indicator=M102
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=7494336097193f7f9d9dd3f273f4bbdd
@@ -655,9 +654,9 @@ transaction_id=7494336097193f7f9d9dd3f273f4bbdd
 &auth_code=T84275
 ```
 
-## MIT Permanent Token Sale Request Sample
+### MIT Permanent Token Sale Request Sample
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -682,7 +681,7 @@ profile_id=yyy
 &cit_mit_indicator=M102
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=7494336097193f7f9d9dd3f273f4bbdd
@@ -692,9 +691,9 @@ transaction_id=7494336097193f7f9d9dd3f273f4bbdd
 &auth_code=T84275
 ```
 
-## MIT Subsequent COF With Card_id Request With MOTO E-COMM 7 Sample
+### MIT Subsequent COF With Card_id Request With MOTO E-COMM 7 Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -711,7 +710,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=fe9d089026763613a4fa75d80e8c736c
@@ -721,9 +720,9 @@ transaction_id=fe9d089026763613a4fa75d80e8c736c
 &auth_code=T4654H
 ```
 
-## MIT Subsequent COF With Card_id Request For Installments Sample
+### MIT Subsequent COF With Card_id Request For Installments Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -741,7 +740,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=45fcf7051475322c8135abd9cb79bb9e
@@ -751,9 +750,9 @@ transaction_id=45fcf7051475322c8135abd9cb79bb9e
 &auth_code=T4644H
 ```
 
-## MIT Subsequent COF With Card-id Request For Recurring Sample
+### MIT Subsequent COF With Card-id Request For Recurring Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -770,7 +769,7 @@ profile_key=xxx
 &card_on_file=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=b88918d8aa5733feaf9e86ff30410e93
@@ -780,10 +779,10 @@ transaction_id=b88918d8aa5733feaf9e86ff30410e93
 &auth_code=T4636H
 ```
 
-## MIT Subsequent COF Sale with Card_number Request Sample
+### MIT Subsequent COF Sale with Card_number Request Sample
 
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi
@@ -811,7 +810,7 @@ profile_id=yyy
 &cit_mit_indicator=M102
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=4d7b56e3107335999c4107aabefa3014
@@ -822,11 +821,11 @@ transaction_id=4d7b56e3107335999c4107aabefa3014
 ```
 
 
-# Reporting Portal
+## Reporting Portal
 
 The MerchantE Reporting Portal supplements the integrated processing.
 
-## Home Page
+### Home Page
 
 The home page provides:
 
@@ -835,36 +834,36 @@ The home page provides:
 - A view of the last settled batch
 - Important updates and industry news bulletins
 
-## Administration Menu
+### Administration Menu
 
 The administration menu provides quick access to:
 
 - Set the preferred settlement time
 - Designate transaction acceptance based on AVS and Cardholder Verification responses
 
-## Transaction Processing Menu
+### Transaction Processing Menu
 
 From the transaction processing menu:
 
 - Manual transaction processing is available when integrated processing is not an option
 - Virtual Terminal functionality is also available
 
-## Batch Management
+### Batch Management
 
 Batch Management allows for:
 
 - Management of unsettled transactions (marking as settled or voiding)
 - The ability to view and print settled batches
 
-# Request Fields Parameters
+## Request Fields Parameters
 
-## Account Data Source Code
+### Account Data Source Code
 
 This field contains a one-character code identifying the source of the
 customer data in authorization requests. This value is provided as the
 `account_data_source` in the Request.
 
-### Account Data Source Code Descriptions
+#### Account Data Source Code Descriptions
 
 | **Code** | **Description** |
 | ---- | ------------------------------------------------------------ |
@@ -880,7 +879,7 @@ customer data in authorization requests. This value is provided as the
 | Y | Subsequent Card on File |
 | @ | Manually keyed, terminal has no card reading capability |
 
-## Requirement Descriptions
+### Requirement Descriptions
 
 | **Code** | **Description** |
 | ------------------ | ------------------------------------------------------------ |
@@ -889,7 +888,7 @@ customer data in authorization requests. This value is provided as the
 | Conditional | Send this field only in the scenarios described in the field's description. |
 | Capture | Send this field when you capture the transaction. Capture confirms the transaction authorization so the amount can be settled. |
 
-## Format Descriptions
+### Format Descriptions
 
 | **Code** | **Description** |
 | ---- | ------------------------------------------------------------ |
@@ -897,19 +896,19 @@ customer data in authorization requests. This value is provided as the
 | N | Numeric |
 | AN+ | Alphanumeric and Special Characters (Special characters must be URL encoded.) |
 
-## Transaction Type
+### Transaction Type
 
 The `transaction_type` field in your API request body contains a key piece
 of information for credit card processing. It is the value that tells
 the payment gateway API which operation to perform on the credit card
 specified in the request.
 
-### Sale Compared to Preauthorization and Settle
+#### Sale Compared to Preauthorization and Settle
 
 The most common transaction type values are Sale (D) and a combination
 of Preauthorization (P) and Settle (S).
 
-#### Transaction Type D
+##### Transaction Type D
 
 For straightforward sales with a fixed transaction amount that you want
 to settle immediately, you use transaction_type=D. Transaction type D is
@@ -917,13 +916,13 @@ commonly used with point-of-sale retail and online orders to purchase a
 product at a fixed price. The sale is authorized and automatically
 marked for settlement.
 
-##### Example Request Body Excerpt for transaction_type=D
+###### Example Request Body Excerpt for transaction_type=D
 
 ```text
 profile_id=yyy&profile_key=xxx&transaction_type=D
 ```
 
-#### Transaction Type P and S
+##### Transaction Type P and S
 
 For authorizations where the final amount is unknown, you separate the
 sale into two steps. You first ensure the transaction is authorized with
@@ -933,13 +932,13 @@ your hotel bill is finalized, the hotel wants to settle the final
 amount. You use transaction_type=S to mark your pre-authorized
 transaction for capture.
 
-##### Example First Request Body Excerpt for transaction_type=P
+###### Example First Request Body Excerpt for transaction_type=P
 
 ```text
 profile_id=yyy&profile_key=xxx&transaction_type=P
 ```
 
-##### Example Second Request Body Excerpt for transaction_type=S
+###### Example Second Request Body Excerpt for transaction_type=S
 
 ```text
 profile_id=yyy&profile_key=xxx&transaction_type=S
@@ -947,14 +946,14 @@ profile_id=yyy&profile_key=xxx&transaction_type=S
 
 For full examples of these requests, see the [Request Examples](#sale-sample).
 
-## Bin Lookup 
+### Bin Lookup 
 
 You can do a bin lookup before submitting an authorization request. This determines whether a customer's card is eligible for a surcharge.  It is
 required because the surcharge fee must be included in the total
 authorization amount at the time of the original authorization. You cannot
 add a surcharge retroactively.
 
-### Transaction Type CT
+#### Transaction Type CT
 
 Use `transaction_type=CT` to do a bin lookup.
 
@@ -972,13 +971,13 @@ returns an error. Using `bin_number` lets you determine surcharge
 eligibility without handling or transmitting the full PAN, reducing PCI
 DSS scope for merchants who architect their checkout flows this way.
 
-#### Example Request Body Excerpt for transaction_type=CT
+##### Example Request Body Excerpt for transaction_type=CT
 
 ```text
 profile_id=yyy&profile_key=xxx&transaction_type=CT&bin_number=400129374
 ```
 
-##### Response Codes for transaction_type=CT
+###### Response Codes for transaction_type=CT
 
 For a CT request, the `auth_response_text` field does not return approval
 text as it does for other transaction types. Instead, it returns one of
@@ -991,7 +990,7 @@ four values indicating the card class:
 | P | **Prepaid** | No | The card is a prepaid card. Surcharging is not permitted on prepaid cards under card brand rules. |
 | UK | **Unknown** | Indeterminate | The card number could not be matched to a record in MerchantE's ARDEF tables, or a lookup error occurred. |
 
-##### Handle an Unknown (UK) Response
+###### Handle an Unknown (UK) Response
 
 A response of `UK` means MerchantE's tables did not return a definitive
 card class for the BIN provided. This can occur when the card's BIN 
@@ -1003,7 +1002,7 @@ Do not apply a surcharge when `UK` is returned. This violates card brand rules a
 chargebacks or fines. Treat the card as non-surchargeable and proceed with
 the authorization at the base transaction amount.
 
-##### Apply the Surcharge
+###### Apply the Surcharge
 
 If the card is eligible (`C`), include the `tran_fee_amount` field in the
 subsequent authorization request. See the [Surcharging Sample](#surcharging-sample)
@@ -1011,7 +1010,7 @@ for a full request and response example.
 
 **Note:** A BIN Lookup from MerchantE determines card-level eligibility only. Merchants must ensure their surcharge practices comply with applicable state laws and card brand rules.
 
-### Transaction Types Value Table
+#### Transaction Types Value Table
 
 The following table describes all supported `transaction_type` values.
 
@@ -1031,7 +1030,7 @@ The following table describes all supported `transaction_type` values.
 | Close Batch | Z | Starts a batch close via the API Batch Close is normally used for Point of Sale terminals that have a close function. |
 | BIN Lookup for Surcharge | CT | Determines whether a card is eligible for a surcharge before authorization by querying tables for card class (Credit, Debit, Prepaid, or Unknown). Must be called prior to authorization since the surcharge fee cannot be added retroactively. See [Transaction Type CT](#transaction-type-ct) above. |
 
-## Customer Purchases
+### Customer Purchases
 
 The credit card associations require information about how customers
 make a purchase expressed in the `moto_emcommerce_ind`, which is the MOTO/E-commerce Indicator.
@@ -1044,7 +1043,7 @@ If the card has expired, the expired date is submitted and the
 `moto_ecommerce_ind` is set to a `2` or `3`, the Payment Gateway will submit
 0000 as the expiration date in the authorization request.
 
-### MOTO/E-commerce Indicator Values
+#### MOTO/E-commerce Indicator Values
 
 | **Description** | **Name** | **Value** |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
@@ -1052,9 +1051,9 @@ If the card has expired, the expired date is submitted and the
 | **Card Not Present: Mail/Telephone Order (MOTO)** Card is not physically present with the merchant; sale happens in writing or by phone, **Recurring** — A charge that will happen again, **Installment** — A charge that will happen again and has a defined number of payments (example: 3 payments of $19.99) | moto_ecommerce_ind | 1 — One Time Mail/Telephone Order, 2 — Recurring Mail/Telephone Order, 3 — Installment Payment or Prepayment Transactions |
 | **E-Commerce Transaction** Card is not physically present with the merchant; sale happens on the Internet | moto_ecommerce_ind | **5** - Secure E-commerce, **6** - Non-authorization Secure E-commerce, **7** — Default E-commerce, **8** - Non-secure E-commerce, **A** - AMEX Digital Wallet |
 
-# Sale Types
+## Sale Types
 
-## Google or Apple Pay Sale
+### Google or Apple Pay Sale
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -1071,7 +1070,7 @@ If the card has expired, the expired date is submitted and the
 | token_requestor_id | Mandatory for AMEX. Hex-encoded device manufacturer identifier. | Conditional | 544553544456 | AN (0 or 11) |
 | recurring_pmt_num | Required for recurring subscription-based transactions. Payment number of the transaction. Initial and subsequent recurring transactions should pass 1. | Conditional | 1 | N (2) |
 
-## Card Present Sale
+### Card Present Sale
 
 Card present transactions occur when the card is physically present at
 the point of sale at the merchant's location. There are three types of
@@ -1101,7 +1100,7 @@ card present sale transactions:
 | **Condition:** retry_id is required if implementing the Inquiry transaction type |  |  |  |  |
 | tran_fee_amount | Surcharge Only. Amount of the surcharge for a transaction. | Conditional | 1.05 | AN (9) |
 
-## Card Not Present Sale
+### Card Not Present Sale
 
 Card not present transactions occur when the card is not physically
 present at the point of sale at the merchant's location.
@@ -1127,7 +1126,7 @@ present at the point of sale at the merchant's location.
 | retry_id | Enables Inquiry transaction of this request. retry_id is required if implementing the Inquiry transaction type. | Conditional | 987654 | AN (16 (max)) |
 | tran_fee_amount | Surcharge Only. Amount of the surcharge for a transaction. | Conditional | 1.05 | AN (9) |
 
-## Card Present Pre-Authorization
+### Card Present Pre-Authorization
 
 This is the pre-authorization for the sale amount when the card is physically
 present.
@@ -1155,7 +1154,7 @@ present.
 | retry_id | Enables Inquiry transaction of this request. retry_id is required if implementing the Inquiry transaction type. | Conditional | 987654 | AN (16) |
 | tran_fee_amount | Surcharge Only. Amount of the surcharge for a transaction. | Conditional | 1.05 | AN (9) |
 
-## Settle
+### Settle
 
 A Settlement transaction makes a payment following a pre-authorization.
 
@@ -1169,7 +1168,7 @@ A Settlement transaction makes a payment following a pre-authorization.
 | invoice_number | Merchant-defined invoice number. Send this field to receive preferred interchange rates. | Optional | 1234567890 No special characters. | AN (20) |
 | tran_fee_amount | Surcharge Only. Amount of the surcharge for a transaction. | Conditional | 1.05 | AN (9) |
 
-## Re-Authorization
+### Re-Authorization
 
 A Re-Authorization is a payment made after the original transaction.
 
@@ -1180,7 +1179,7 @@ A Re-Authorization is a payment made after the original transaction.
 | transaction_type | J = re-authorization | Required | J | AN (1) |
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
 
-## Refund
+### Refund
 
 A Refund is a credit to an account after the sale has been made.
 
@@ -1194,7 +1193,7 @@ If a surcharge is applied, it must also be refunded.
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
 | transaction_amount | The amount of the transaction. Send transaction_amount when requesting a partial refund. |  | 12.30 | N (12) |
 
-## Credit
+### Credit
 
 A Credit is a new transaction that returns the sale amount.
 
@@ -1214,7 +1213,7 @@ enabled to allow Credit requests.
 | transaction_amount | Transaction amount |  | 12.30 | N (12) |
 | retry_id | Enables Inquiry transaction of this request. retry_id is required if implementing the Inquiry transaction type| Conditional | 987654 | AN (16 (max)) |
 
-## Void
+### Void
 
 A Void transaction cancels a preauthorization prior to payment.
 
@@ -1228,7 +1227,7 @@ transaction, use Refund.
 | transaction_type | Void | Required | V | AN (1) |
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
 
-## Batch Close
+### Batch Close
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -1236,7 +1235,7 @@ transaction, use Refund.
 | profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | Z = Batch Close | Required | Z | AN (1) |
 
-## Verification
+### Verification
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -1251,7 +1250,7 @@ transaction, use Refund.
 | cardholder_street_address | First 19 characters of cardholder's address. Addresses longer than 19 characters will be truncated. |  | 2017 South Maple Gl | AN+ (19) |
 | cardholder_zip | Cardholder's ZIP code. Send this field to receive preferred interchange rates. | Optional | 10453 | AN (5 or 9) |
 
-## Offline or Forced
+### Offline or Forced
 
 Offline transactions (aka Forced Sale, Force Capture) are used to bypass
 the authorization process by manually entering a previously obtained
@@ -1288,7 +1287,7 @@ MerchantE recommends avoiding using offline transactions.
 | cvv2 | Security code printed on card (CVV, CID, CVV2) for card security code verification use. Requires MerchantE activation to use. |  | 123 | AN (3-4) |
 | retry_id | Allows Inquiry transaction of this request. retry_id is required if implementing the Inquiry transaction type. | Conditional | 987654 | AN (16 (max)) |
 
-## Inquiry
+### Inquiry
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -1297,9 +1296,9 @@ MerchantE recommends avoiding using offline transactions.
 | transaction_type | I = Inquiry | Required | I | AN (1) |
 | retry_id | Allows Inquiry transaction of this request. |  | 987654 | AN (16 (max)) |
 
-# Additional Request Fields
+## Additional Request Fields
 
-## International Currency
+### International Currency
 
 Foreign Currency Exchange (FX) or International processing must be
 activated for an account to use currency_code.
@@ -1308,16 +1307,16 @@ activated for an account to use currency_code.
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------- |
 | currency_code | ISO 4217 currency code for this transaction. [ISO Currency Codes](https://www.iso.org/iso-4217-currency-codes.html). Default is 840, United States Dollars. | 840 | AN (3) |
 
-## Recurring Payments - Installments
+### Recurring Payments - Installments
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- | -------------------------------- |
 | recurring_pmt_num | Payment number of this transaction | Required | 1 | N (2) |
 | recurring_pmt_coun | Total number of payments | Required | 3 | N (2) |
 
-## American Express Request Fields
+### American Express Request Fields
 
-### American Express Enhanced Address and Cardholder Verification Service
+#### American Express Enhanced Address and Cardholder Verification Service
 
 If you send just cardholder_street_address and cardholder_zip, you can
 find the verification results in the avs_result response. To verify the
@@ -1335,12 +1334,12 @@ Fields**
 | cardholder_street_address | First 19 characters of cardholder's address. Addresses longer than 19 characters will be truncated. |  | 2017 South Maple Gl | AN+ (19) |
 | cardholder_zip | Cardholder's billing ZIP code | Required | 11106 | AN (5-9) |
 
-### Optional American Express Mail-, Telephone-, and Internet-Order Fields
+#### Optional American Express Mail-, Telephone-, and Internet-Order Fields
 
 These fields are optional. American Express may use this information to
 make authorization decisions.
 
-#### Optional Fields Descriptions
+##### Optional Fields Descriptions
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -1357,7 +1356,7 @@ make authorization decisions.
 | product_sku | Unit inventory reference number or SKU (Stock Keeping Unit) | Optional |  | AN (15) |
 | shipping_method | Type of shipping: 01 = same day, 02 = overnight/next day, 03 = priority (2-3 days), 04 = ground (4 or more days), 05 = electronic, 06 = ship to store. When you use shipping_method=06, send the store address as ship_to_address. | Optional | 04 | AN (2) |
 
-## Hotel, Cruise, and Auto Rental Enhanced Fields
+### Hotel, Cruise, and Auto Rental Enhanced Fields
 
 These fields are required for preferred Interchange rates for hotel,
 cruise, and auto rental merchants.
@@ -1375,7 +1374,7 @@ cruise, and auto rental merchants.
 | industry_code | Industry type: A = auto rental, D = direct marketing, H = hotel or cruise. Default is D. | Optional | A | AN (1) |
 | invoice_number | Invoice, folio, rental agreement, or primary tracking number. No special characters. | Optional | 34567890 | AN (20) |
 
-## Echo Fields
+### Echo Fields
 
 An echo field lets you send information in the request that will be
 returned in the response.
@@ -1384,7 +1383,7 @@ returned in the response.
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | echo_ | Add custom field name after echo_ and set that equal to the echo field value | echo_customer_id=123456 | AN (50 (max)) |
 
-## Message Reason Code
+### Message Reason Code
 
 A message reason code is used when a merchant needs to send a deferred
 authorization. This scenario may arise when a merchant's point of sale
@@ -1400,7 +1399,7 @@ authorization transactions.
 | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | message_reason_code | If a merchant performs a transaction while in offline mode, once back online, the merchant must send a message reason code for Visa transactions. Value: **5206** = deferred authorization. This field is only sent for Visa transactions that are deferred authorizations. | Optional | message_reason_code=5206 | AN (4) |
 
-# Response Control
+## Response Control
 
 Response control fields allow interaction with the system based on
 account or transaction features. The rctl_commercial_card request field,
@@ -1424,9 +1423,9 @@ value will be one of the following options:
 | rctl_card_number_truncated | Returns a truncated version of the card number | rctl_card_number_truncated=y | All |
 | rctl_resp_hash | Returns a SHA-1 hash of: Transaction ID, Profile key, Truncated card number (if rctl_card_number_truncated sent) | rctl_resp_hash=y | All |
 
-# Response Fields & Codes
+## Response Fields & Codes
 
-## Response Fields
+### Response Fields
 
 The following table gives the response field descriptions and an example
 response.
@@ -1450,7 +1449,7 @@ response.
 | card_number_truncated | Truncated version of the card number | 487165xxxxxx2456 | AN (16) |
 | resp_hash | SHA-1 hash of: Transaction ID, Profile key, Truncated card number (if rctl_card_number_truncated sent) | 7569af60aede1bf00c9e?ce6fa3d3c75d205b3665 | AN (32) |
 
-## Error Codes
+### Error Codes
 
 The following tables give descriptions for the error_code provided in
 the Response.
@@ -1755,7 +1754,7 @@ the Response.
 | 413 | FX not supported for re-auth of declines |
 | 999 | Retry request |
 
-## Address Verification Service Response Codes
+### Address Verification Service Response Codes
 
 | **Code** | **Response** | **Visa** | **MC** | **Amex** | **Description** |
 | ------------------ | -------------------------------------------------- | ---- | --- | ---- | -------------------------------------------------- |
@@ -1770,7 +1769,7 @@ the Response.
 | Y | Exact Match | **X** | **X** | **X** | Exact match. Street address and postal code match. |
 | Z | Zip Match | **X** | **X** | **X** | Postal code match only. |
 
-## CVV Response Codes
+### CVV Response Codes
 
 | **Code** | **Description** |
 | ---- | ------------------------------------------------------------ |
@@ -1780,7 +1779,7 @@ the Response.
 | S | *For Mastercard and Discover, merchant has indicated that Verification Code is not present on card.* For Visa, System Error (Retry) |
 | U | *For MasterCard and Discover, issuer is not certified and / or has not provided encryption keys.* For Visa, Unable to Verify |
 
-## Response Control Product Level
+### Response Control Product Level
 
 These are response for `product_level`.
 
@@ -1832,7 +1831,7 @@ These are response for `product_level`.
 | JC | JCB | |
 | MC | Mastercard (when code is not returned) | Mastercard (when code is not returned) |
 
-## Response Control Commercial Card
+### Response Control Commercial Card
 
 These are `commercial_card` responses.
 
@@ -1845,7 +1844,7 @@ These are `commercial_card` responses.
 | 0          | Non-commercial Card                     |
 | \<SPACE\>  | Invalid Request Indicator Received      |
 
-## Response Control rctl_Extended_AVS
+### Response Control rctl_Extended_AVS
 
 These are Extended Address Verification Service (AVS) response codes within a Risk Control (rctl).
 
@@ -1858,7 +1857,7 @@ These are Extended Address Verification Service (AVS) response codes within a Ri
 | R           | Retry                 |
 | S           | Service Not Available |
 
-## rctl_Extended_AVS Position Identifier
+### rctl_Extended_AVS Position Identifier
 
 These are position identifiers for Extended Address Verification Service (AVS) response codes within a Risk Control (rctl).
 
@@ -1870,12 +1869,12 @@ These are position identifiers for Extended Address Verification Service (AVS) r
 | Position 4 | Billing phone results              |
 | Position 5 | Billing email result               |
 
-## Authorization Switch Error Codes
+### Authorization Switch Error Codes
 
 If you receive repeated switch error code responses, contact the
 MerchantE certification team.
 
-#### Authorization Switch Error Codes Descriptions
+##### Authorization Switch Error Codes Descriptions
 
 | **Code** | **Response** | **Cause** | **Resolution** |
 | ---------------------- | --------------------------- | -------------------------------------------------- | -------------------------------------------------- |
@@ -1897,12 +1896,12 @@ MerchantE certification team.
 | 057 | Error 57 | Unsupported international transaction | System supports only card not present authorizations; confirm missing fields and retry request |
 | 059 | Error 59 | Account does not accept international | Contact the MerchantE certification team |
 
-## International Error Codes
+### International Error Codes
 
 BlueSnap error codes will be displayed in the error_code and
 auth_response_text fields.
 
-#### BlueSnap Error Codes
+##### BlueSnap Error Codes
 
 | **Code** | **Description** |
 | ----------------- | ------------------------------------------------------------ |
@@ -1996,16 +1995,16 @@ auth_response_text fields.
 | 2011 | TRANSACTION HAS EXPIRED. |
 | 2012 | Unable to Process Request. |
 
-# Request and Response Samples
+## Request and Response Samples
 
 This section gives a wide variety of request and response examples.
 
-## Apple Pay Sample
+### Apple Pay Sample
 
 This section provides a sample of an Apple Pay request and response
 message.
 
-### Request
+#### Request
 
 ```http
 profile_id=yyy&profile_key=xxx&transaction_type=D
@@ -2016,7 +2015,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=D
 &tac=TWsyTEhIakRyQWR?Nakd4SkhoeHI%3D
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=528d174ea7ad31078e53c3827dcf26ca
@@ -2026,12 +2025,12 @@ transaction_id=528d174ea7ad31078e53c3827dcf26ca
 &auth_code=T5421H
 ```
 
-## Google Pay Sample
+### Google Pay Sample
 
 This section provides a sample of a Google Pay request and response
 message.
 
-### Request
+#### Request
 
 ```text
 transaction_amount=500.00
@@ -2042,7 +2041,7 @@ transaction_amount=500.00
 &profile_id=yyy
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=42850f21a16a3449ab3f7b96d16f8974
@@ -2052,11 +2051,11 @@ transaction_id=42850f21a16a3449ab3f7b96d16f8974
 &auth_code=T4002H
 ```
 
-## Sale Sample
+### Sale Sample
 
 This section provides a sample of a sale request and response message.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2076,7 +2075,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=D
 &card_exp_date=1222&invoice_number=123456
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=8fc94e10b12130f4?ab8a8ceeac40fc69
@@ -2087,12 +2086,12 @@ transaction_id=8fc94e10b12130f4?ab8a8ceeac40fc69
 &auth_code=T2067H
 ```
 
-## Pre-Authorization Sample
+### Pre-Authorization Sample
 
 This section provides a sample of a pre-authorization request and
 response message.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2112,7 +2111,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=P
 &card_exp_date=1222&invoice_number=123456
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=6117bf65fc4f38b7bc0ca4cd46eed6d1
@@ -2122,12 +2121,12 @@ transaction_id=6117bf65fc4f38b7bc0ca4cd46eed6d1
 &auth_code=T2067H
 ```
 
-## Capture Sample
+### Capture Sample
 
 This section provides a sample of a capture request and response
 message.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2147,7 +2146,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=S
 &invoice_number=123456
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=12f3befbd035371b9b82d5920465e071
@@ -2155,12 +2154,12 @@ transaction_id=12f3befbd035371b9b82d5920465e071
 &auth_response_text=Settle Request Accepted
 ```
 
-## Multi-Capture
+### Multi-Capture
 
 This section provides a sample of a multi-capture request and response
 message.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2180,7 +2179,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=S
 &invoice_number=123456
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=a1c142982baa353a976252f7ccf3b18b
@@ -2188,12 +2187,12 @@ transaction_id=a1c142982baa353a976252f7ccf3b18b
 &auth_response_text=Settle Request Accepted
 ```
 
-## Re-Authorization Sample
+### Re-Authorization Sample
 
 This section provides a sample of a re-authorization request and
 response message.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2211,7 +2210,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=J
 &transaction_id=72613b899e3937cfa33efa1711973c7d
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=e48e1bb2823942a6aa6b9ab8af20fe48
@@ -2221,12 +2220,12 @@ transaction_id=e48e1bb2823942a6aa6b9ab8af20fe48
 &auth_code=T00001
 ```
 
-## Refund Resulting in a Credit Sample
+### Refund Resulting in a Credit Sample
 
 This section provides an example of a request and response message for a
 refund resulting in a credit.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2249,7 +2248,7 @@ profile_id=yyy
 &transaction_id=b97f051d46c63ae49d4131bd213ec7ee
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=253018575ff03aba98b9cffd618e1b65
@@ -2262,12 +2261,12 @@ transaction_id=253018575ff03aba98b9cffd618e1b65
 AMEX cards can expect a generic response for credits/refunds as they are
 not authorized.
 
-## Refund Resulting in a Void Sample
+### Refund Resulting in a Void Sample
 
 This section provides an example of a message for a refund resulting in
 a void.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2285,7 +2284,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=U
 &transaction_id=e4f49b483d833695a39b2787c65bbef1
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=7c0ab9ec96da370886a116fa7942447a
@@ -2293,12 +2292,12 @@ transaction_id=7c0ab9ec96da370886a116fa7942447a
 &auth_response_text=Refund Request Accepted - Void
 ```
 
-## Partial Refund Resulting in an Adjustment Sample
+### Partial Refund Resulting in an Adjustment Sample
 
 This section provides an example of a message for a partial refund
 resulting in an adjustment.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2317,7 +2316,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=U
 &transaction_id=9f57b14932943a198d51b6a5074fd916
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=38356d5c6625379a9b3e55920f5f9e8a
@@ -2325,12 +2324,12 @@ transaction_id=38356d5c6625379a9b3e55920f5f9e8a
 &auth_response_text=Refund Request Accepted - Adjustment \$0.40
 ```
 
-## Partial Refund Resulting in a Credit Sample
+### Partial Refund Resulting in a Credit Sample
 
 This section provides an example of a message for a partial refund
 resulting in a credit.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2353,7 +2352,7 @@ profile_id=yyy
 &transaction_id=8e0eb2df8b9735448d0c40dcc7099cdd
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=9dedb6066dac3d0db45d07d80e6feab2
@@ -2366,11 +2365,11 @@ transaction_id=9dedb6066dac3d0db45d07d80e6feab2
 AMEX cards can expect a generic response for credits/refunds as they are
 not authorized.
 
-## Credit Sample
+### Credit Sample
 
 This section provides an example of a message for a credit.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2392,7 +2391,7 @@ profile_id=yyy
 &transaction_amount=10
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=be7c5c8a61d73c31b7bbca308e508b14
@@ -2405,11 +2404,11 @@ transaction_id=be7c5c8a61d73c31b7bbca308e508b14
 AMEX cards can expect a generic response for credits/refunds as they are
 not authorized.
 
-## Void Sample
+### Void Sample
 
 This section provides an example of a message for a void.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2427,7 +2426,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=V
 &transaction_id=bd5661892d69399f8879cedb427879e7
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d3b221224235331aba05101ae3d35340
@@ -2435,12 +2434,12 @@ transaction_id=d3b221224235331aba05101ae3d35340
 &auth_response_text=Void Request Accepted
 ```
 
-## Creating a Temporary Token Sample
+### Creating a Temporary Token Sample
 
 This section provides an example of a message for creating a temporary
 token.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2457,7 +2456,7 @@ Content-Length: 578
 profile_id=yyy&profile_key=xxx&transaction_type=T&card_number=4012301230123010
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=446650ab2a8b3df68390d170cbc0fa0a
@@ -2465,12 +2464,12 @@ transaction_id=446650ab2a8b3df68390d170cbc0fa0a
 &auth_response_text=Card Data Stored
 ```
 
-## Creating a Permanent Token Sample
+### Creating a Permanent Token Sample
 
 This section provides an example of a message for creating a permanent
 token.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2492,7 +2491,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=D
 &store_card=y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=443733d0d7f236728d6ae1cbd7950403
@@ -2501,11 +2500,11 @@ transaction_id=443733d0d7f236728d6ae1cbd7950403
 &card_id=5c51fb49de854a1b819c1ca6b2d55209
 ```
 
-## Sale Using Token Sample
+### Sale Using Token Sample
 
 This section provides an example of a message for a sale using a token.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2525,7 +2524,7 @@ account_data_source=@&cardholder_street_address=2201&ccv2=123&
 store_card=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=1e5ded8772bb3e98abba30923a54ddec
@@ -2536,11 +2535,11 @@ transaction_id=1e5ded8772bb3e98abba30923a54ddec
 &card_id=3c9c9624f7bd442a9cbb6f5acd367501
 ```
 
-## Delete Token Sample
+### Delete Token Sample
 
 This section provides an example of a message for deleting a token.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2558,7 +2557,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=X
 &card_id=446650ab2a8b3df68390d170cbc0fa0a
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=51e8ea7ef94e3813a00b2a2331cd2679
@@ -2566,11 +2565,11 @@ transaction_id=51e8ea7ef94e3813a00b2a2331cd2679
 &auth_response_text=Stored Card Data Deleted
 ```
 
-## Batch Close Sample
+### Batch Close Sample
 
 This section provides an example of a message for closing a batch.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2587,7 +2586,7 @@ Content-Length: 578
 profile_id=yyy&profile_key=xxx&transaction_type=
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=932f3671fa9f34bc8e1517ebb427b269
@@ -2596,11 +2595,11 @@ transaction_id=932f3671fa9f34bc8e1517ebb427b269
 Credits: 83 for \$83.00 Net: \$7956.37
 ```
 
-## Verification Only Sample
+### Verification Only Sample
 
 This section provides an example of a verification only message.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2624,7 +2623,7 @@ profile_id=yyy
 &card_exp_date=1222
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=6117bf65fc4f38b7bc0ca4cd46eed6d1
@@ -2634,13 +2633,13 @@ transaction_id=6117bf65fc4f38b7bc0ca4cd46eed6d1
 &auth_code=T2067H
 ```
 
-## Inquiry Sample
+### Inquiry Sample
 
 The section provides an example of an inquiry transaction.
 
-### Submitting a Sale Request with a retry_id
+#### Submitting a Sale Request with a retry_id
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2660,7 +2659,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=D
 &card_exp_date=1222&invoice_number=123456&retry_id=37964
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=ad988797986d3f02b0e08a6c9f8c5811
@@ -2671,9 +2670,9 @@ transaction_id=ad988797986d3f02b0e08a6c9f8c5811
 &retry_count=2
 ```
 
-### Submitting an Inquiry Request
+#### Submitting an Inquiry Request
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2690,7 +2689,7 @@ Content-Length: 578
 profile_id=yyy&profile_key=xxx&transaction_type=I&retry_id=123456
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=51e8ea7ef94e3813a00b2a2331cd2679
@@ -2702,12 +2701,12 @@ transaction_id=51e8ea7ef94e3813a00b2a2331cd2679
 &retry_count=2
 ```
 
-## Partial Authorization Sample
+### Partial Authorization Sample
 
 This section provides an example of a partial authorization transaction.
 This authorizes part of the transaction amount.
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2734,7 +2733,7 @@ profile_id=yyy
 &rctl_partial_auth=true
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
@@ -2746,9 +2745,9 @@ transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
 &partial_auth=0.33
 ```
 
-## Echo Field Sample
+### Echo Field Sample
 
-### Request
+#### Request
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -2768,7 +2767,7 @@ profile_id=yyy&profile_key=xxx&transaction_type=D
 &card_exp_date=1222&invoice_number=123456&echo_productline=metals
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=1b5fd0095ac63700aae5d95ec84364f0
@@ -2779,9 +2778,9 @@ transaction_id=1b5fd0095ac63700aae5d95ec84364f0
 &eresp_productline=metals
 ```
 
-## Surcharging Sample
+### Surcharging Sample
 
-### Request
+#### Request
 
 ```text
 card_number=537143xxxxxx8489
@@ -2793,7 +2792,7 @@ card_number=537143xxxxxx8489
 &profile_id=yyy
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=7f84a42eeb393eafb76b327ec62eb693
@@ -2803,9 +2802,9 @@ transaction_id=7f84a42eeb393eafb76b327ec62eb693
 &auth_code=T40792
 ```
 
-## BIN Lookup for Surcharge Sample
+### BIN Lookup for Surcharge Sample
 
-### Request
+#### Request
 
 ```text
 profile_id=yyy
@@ -2814,7 +2813,7 @@ profile_id=yyy
 &bin_number=400129374
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=5e5852570045439dbca792f67c483dc8
@@ -2822,9 +2821,9 @@ transaction_id=5e5852570045439dbca792f67c483dc8
 &auth_response_text=P
 ```
 
-## BIN Lookup for Surcharge Error Sample
+### BIN Lookup for Surcharge Error Sample
 
-### Request
+#### Request
 
 ```text
 profile_id=yyy
@@ -2833,7 +2832,7 @@ profile_id=yyy
 &bin_number=4001
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=02bf88e004714aeebd8d7fd2d755308d
@@ -2844,9 +2843,9 @@ transaction_id=02bf88e004714aeebd8d7fd2d755308d
 **Note:** `bin_number` must be numeric and between 6 and 10 digits. This
 example fails because `4001` is only 4 digits.
 
-## Initial Token Sample
+### Initial Token Sample
 
-### Request
+#### Request
 
 ```text
 profile_key=xxx
@@ -2861,7 +2860,7 @@ profile_key=xxx
 &store_card=Y
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=1e5ded8772bb3e98abba30923a54ddec
@@ -2872,7 +2871,7 @@ transaction_id=1e5ded8772bb3e98abba30923a54ddec
 &card_id=3c9c9624f7bd442a9cbb6f5acd367501
 ```
 
-# Testing
+## Testing
 
 To request certification, contact [MerchantE](https://www.merchante.com/contact).
 
@@ -2889,7 +2888,7 @@ customer account.
 Certification Host:
 [https://cert.merchante-solutions.com/mes-api/tridentApi](https://cert.merchante-solutions.com/mes-api/tridentApi)
 
-## Test Card Numbers Table
+### Test Card Numbers Table
 
 The following table lists test card numbers that can be used during
 testing.
@@ -2906,7 +2905,7 @@ testing.
 | Visa             | 19     | 4012888812348882008 |
 | Mastercard       | 19     | 5123012301230120001 |
 
-## Business-to-Business Card Numbers Table
+### Business-to-Business Card Numbers Table
 
 To receive these responses, send rctl_commercial_card = y with your
 request.
@@ -2921,7 +2920,7 @@ request.
 | Visa       | 4000693061211474 | R - Corporate Card   |
 | Mastercard | 5119718939080093 | R - Corporate Card   |
 
-## Address Verification Testing Table
+### Address Verification Testing Table
 
 This table lists the AVS result responses.
 
@@ -2940,7 +2939,7 @@ This table lists the AVS result responses.
 | 177 | 999991111 | Z - Postal code match only. (Visa) W - Postal code match only. (Mastercard) |
 | 177 | 11101 | N - No street address or postal code match. |
 
-## American Express Automated Address Verification (AAV) Fields Table
+### American Express Automated Address Verification (AAV) Fields Table
 
 These are the AAV Fields.
 
@@ -2953,7 +2952,7 @@ These are the AAV Fields.
 | cardholder_phone | 7035551212 | Y = Match |
 | cardholder_email This is an Internet Telephone Data (ITD) field. | `CFFROST@EMAILADDRESS.COM` | Y = Match |
 
-### American Express Zero Value Account Verification Messaging (ZVAV) Table Fields
+#### American Express Zero Value Account Verification Messaging (ZVAV) Table Fields
 
 The American Express Zero Value Account Verification Messaging (ZVAV)
 functionality allows for the validation of a card's status.
@@ -2971,7 +2970,7 @@ balance returns are not supported when using ZVAV.
 | 115 | Requested function not supported | For example, Visa, MC, JCB, etc. |
 | 912 | Issuer not available | Indicates that the issuer was unable to verify |
 
-## CVV2, CVC, CID Testing Tables
+### CVV2, CVC, CID Testing Tables
 
 Values for Visa, Mastercard, and Discover.
 
@@ -2990,7 +2989,7 @@ Values for American Express.
 | 2345            | P - Not Processed    |
 | 5678            | N - No Match         |
 
-## Amount-Driven Response Testing Table
+### Amount-Driven Response Testing Table
 
 | **Test transaction_type Value** | **Amount Test Value** | **error_code Response** | **auth_response_text Response** | **Visa Description** |
 | --------------------------------------------- | ---------------------------- | -------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
@@ -3013,7 +3012,7 @@ Values for American Express.
 | P or D | 0.86 | 086 | Cannot Verify PIN | Cannot verify PIN; for example, no PVV |
 | P or D | 1.10 | 0TA | CT NOT ALLOWED | (MerchantE) Merchant does not accept this type of card. |
 
-## Encrypted PIN Debit Testing Table
+### Encrypted PIN Debit Testing Table
 
 This feature is only available to merchants using PIN pads with
 MerchantE encryption keys. Enter 1234 as the PIN for Approval. Any other
@@ -3025,18 +3024,18 @@ PIN is declined.
 | 43197165510DDD89    | 3941013211204322 | 55 - Wrong PIN        |
 | CCCCCCCCCCCCCCCC    | 3941013211204323 | 81 - Encryption Error |
 
-## Partial Authorization and Balance Inquiry
+### Partial Authorization and Balance Inquiry
 
 To test partial authorization, submit rctl_partial_auth = y along with
 any valid amount. The system will respond with approval of 1/3 of the
 requested amount. Balance inquiry testing, such as for pre-paid gift
 cards, is not available in the certification environment.
 
-# Level 3 Processing
+## Level 3 Processing
 
 Visa and Mastercard Line item entries are limited to 950 lines.
 
-## Commercial and Purchase Cards Table
+### Commercial and Purchase Cards Table
 
 These fields are optional. However, by sending them you obtain preferred
 interchange rates.
@@ -3047,7 +3046,7 @@ interchange rates.
 | tax_amount | Tax amount. The decimal is required. | Optional | 10.35 | AN (12 (max)) |
 | ship_to_zip | ZIP code where order is delivered. This field used for Level III processing. | Optional | 11106 | AN (5-9) |
 
-## Commercial and Purchase Cards 'Visa and Mastercard Level 3 Fields Table
+### Commercial and Purchase Cards 'Visa and Mastercard Level 3 Fields Table
 
 These are the Level 3 Fields.
 
@@ -3071,7 +3070,7 @@ These are the Level 3 Fields.
 | visa_line_item | See Visa Line Item Fields for a description of each line item | See unencoded example below | - |
 | mc_line_item | See Mastercard Line Item Fields for a description of each line item | See unencoded example below | - |
 
-## Separating values in line item fields
+### Separating values in line item fields
 
 Each of the major credit cards has a line item field for Level 3:
 
@@ -3109,7 +3108,7 @@ percent-encode the delimiter per RFC 3986: `<` becomes `%3C`, `|` becomes
 mc_line_item=Signage%20%3C%7C%3E%20Pylon%20%3C%7C%3E%201%20%3C%7C%3E%20
 ```
 
-# Visa Line Item Fields for Level 3
+## Visa Line Item Fields for Level 3
 
 These are the line item fields.
 
@@ -3127,7 +3126,7 @@ These are the line item fields.
 | Line Item Total | Maximum 12 characters (Example: 1.35) | 33439.93 |
 | Debit or Credit Indicator | D = Debit, C = Credit | D |
 
-## Visa Level 3 Request and Response Examples
+### Visa Level 3 Request and Response Examples
 
 All requests and responses must be UTF-8 encoded with the non-ASCII
 characters URL-encoded. You indicate this encoding with a request header
@@ -3143,12 +3142,12 @@ each <|> 123.123 <|> 1.95 <|> 7.0 <|> 0.00 <|> 66.66
 <|> D
 ```
 
-### Visa Level 3/Corporate Card Sale Example 1
+#### Visa Level 3/Corporate Card Sale Example 1
 
 Example 1 shows a Level 3/Corporate Card Sale that uses **card_number**
 and **card_exp_date**.
 
-### Request (Ready to cut and paste)
+#### Request (Ready to cut and paste)
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -3190,7 +3189,7 @@ profile_id=yyy
 &visa_line_item=5096%20%3C%7C%3E%20drill%20%3C%7C%3E%20equipmentsales%...
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
@@ -3201,12 +3200,12 @@ transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
 &auth_code=T2055H
 ```
 
-### Visa Level 3/Corporate Card Stored Card Sale Example 2
+#### Visa Level 3/Corporate Card Stored Card Sale Example 2
 
 Example 2 shows a Level 3/Corporate Card Sale that uses a stored
 **card_id** for a settling transaction.
 
-#### Request (Ready to cut and paste)
+##### Request (Ready to cut and paste)
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -3247,7 +3246,7 @@ profile_id=yyy
 &visa_line_item=5096%20%3C%7C%3E%20drill%20%3C%7C%3E%20equipmentsales%...
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
@@ -3258,14 +3257,14 @@ transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
 &auth_code=T2055H
 ```
 
-### Visa Level 3/Corporate Card Capture Sample Example 3
+#### Visa Level 3/Corporate Card Capture Sample Example 3
 
 Example 2 shows a Level 3/Corporate Card Sale that relies on a
 **transaction_id** instead of card data like the earlier examples.
 Settlement transactions are S type transactions that use
 **transaction_id**.
 
-### Request (Ready to cut and paste)
+#### Request (Ready to cut and paste)
 
 ```http
 POST /mes-api/tridentApi HTTP/1.1
@@ -3302,7 +3301,7 @@ profile_id=yyy
 &visa_line_item=5096%20%3C%7C%3E%20drill%20%3C%7C%3E%20equipmentsales%...
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
@@ -3313,7 +3312,7 @@ transaction_id=d96cdfb30aab3e8d9944f9ab4fd5b646
 &auth_code=T2055H
 ```
 
-# Mastercard Line Item Fields for Level 3
+## Mastercard Line Item Fields for Level 3
 
 Line item fields are separated by `<|>` (pipe symbol with angle
 brackets).
@@ -3336,7 +3335,7 @@ Line Item Fields
 | Debit or Credit Indicator | D = Debit, C = Credit           | D               |
 | Discount Amount           | Maximum 12 digits               | 0.00            |
 
-## Mastercard Level 3 Request and Response Examples
+### Mastercard Level 3 Request and Response Examples
 
 All requests and responses must be UTF-8 encoded with the non-ASCII
 characters URL-encoded. You indicate this encoding with a request header
@@ -3352,12 +3351,12 @@ mc_line_item=Signage <|> Pylon <|> 1 <|> ea <|>
 <|> 31064.00 <|> D <|> 0.00
 ```
 
-### Mastercard Level 3/Corporate Card Sale Example 1
+#### Mastercard Level 3/Corporate Card Sale Example 1
 
 Example 1 shows a Level 3/Corporate Card Sale that uses **card_number**
 and **card_exp_date**.
 
-### Request body (Ready to cut and paste)
+#### Request body (Ready to cut and paste)
 
 ```text
 profile_id=yyy
@@ -3374,7 +3373,7 @@ profile_id=yyy
 &mc_line_item=Signage%20%3C%7C%3E%20Pylon%20%3C%7C%3E%201%20%3C%7C%3E%20ea%20%3C%7C%3E%20000000000000000%20%3C%7C%3E%205.0%20%3C%7C%3E%20STAT%20%3C%7C%3E%201400.00%20%3C%7C%3E%20N%20%3C%7C%3E%20N%20%3C%7C%3E%2031064.00%20%3C%7C%3E%20D%20%3C%7C%3E%200.00
 ```
 
-#### Response
+##### Response
 
 ```text
 transaction_id=xxx&error_code=000&auth_response_text=Approval
@@ -3395,7 +3394,7 @@ Level 3 Fields
 | line_item_count | Line item count | 4 Line item count is limited to 4. | N (-) |
 | amex_line_item | See American Express Line Item Fields for a description of each line item | See unencoded example below | - |
 
-## American Express Line Item Fields
+### American Express Line Item Fields
 
 The amex_line_item is a combined field. It consists of Item Description,
 Item Quantity, and Item Unit Cost. The line item fields are separated by
@@ -3409,7 +3408,7 @@ Item Unit Cost should not exceed transaction_amount.
 | Item Quantity    | Maximum 4 characters  | 1               |
 | Item Unit Cost   | Maximum 12 characters | 10000.00        |
 
-## American Express Level 3 Request and Response Examples
+### American Express Level 3 Request and Response Examples
 
 All requests and responses must be UTF-8 encoded with the non-ASCII
 characters URL-encoded. You indicate this encoding with a request header
@@ -3424,11 +3423,11 @@ amex_line_item=Teton Pullover Hoodie-S-Black <|> 1 <|>
 0.00&amex_line_item=Teton Pullover Hoodie-M-Purple <|> 1 <|> 0.00
 ```
 
-### American Express Level 3/Corporate Card Sale Example 1
+#### American Express Level 3/Corporate Card Sale Example 1
 
 Example 1 shows a Level 3/Corporate Card Sale that uses a **card_id**.
 
-### Request body (Ready to cut and paste)
+#### Request body (Ready to cut and paste)
 
 ```text
 profile_id=yyy
@@ -3455,7 +3454,7 @@ profile_id=yyy
 &cardholder_street_address=123 Main st
 ```
 
-### Response
+#### Response
 
 ```text
 transaction_id=e45bbecbf92a39a8845ef84b8f94103b
@@ -3466,9 +3465,9 @@ transaction_id=e45bbecbf92a39a8845ef84b8f94103b
 &auth_code=T25588
 ```
 
-# Appendix
+## Appendix
 
-## Version History with Revisions and Changelog
+### Version History with Revisions and Changelog
 
 | **Date** | **Change** |
 | ---------------------------- | -------------------------------------------------- |
