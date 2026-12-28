@@ -152,3 +152,43 @@ html.dark:has(:is(
 html.dark:has(link[rel="canonical"][href$="/download-pdf-and-yaml"]) .fern-prose h2 {
   color: #FFFFFF;
 }
+
+/* Navbar link buttons */
+/* Dark mode: filled black */
+.dark a.fern-button.filled[href="https://www.merchante.com/support"],
+.dark a.fern-button.filled[href="https://www.merchante.com/"],
+.dark a.fern-button.filled[href="https://www.merchante.com/contact"] {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #333333;
+}
+.dark a.fern-button.filled[href="https://www.merchante.com/support"]:hover,
+.dark a.fern-button.filled[href="https://www.merchante.com/"]:hover,
+.dark a.fern-button.filled[href="https://www.merchante.com/contact"]:hover {
+  background-color: #1a1a1a;
+}
+
+/* Light mode: filled white with dark text */
+.light a.fern-button.filled[href="https://www.merchante.com/support"],
+.light a.fern-button.filled[href="https://www.merchante.com/"],
+.light a.fern-button.filled[href="https://www.merchante.com/contact"] {
+  background-color: #ffffff;
+  color: #05080D;
+  border: 1px solid #d0d5dd;
+}
+.light a.fern-button.filled[href="https://www.merchante.com/support"]:hover,
+.light a.fern-button.filled[href="https://www.merchante.com/"]:hover,
+.light a.fern-button.filled[href="https://www.merchante.com/contact"]:hover {
+  background-color: #eef1f5;
+}
+
+/* Light/dark image pairs: show only the version that matches the active theme. */
+img[title="dark-mode-image"] {
+  display: none;
+}
+.dark img[title="dark-mode-image"] {
+  display: block;
+}
+.dark img[title="light-mode-image"] {
+  display: none;
+}

@@ -92,12 +92,15 @@ colors:
     light: "#F5F7FA"
     dark: "#05080D"
 navbar-links:
-  - type: minimal
+  - type: filled
     text: Support
     href: https://www.merchante.com/support
   - type: filled
     text: About MerchantE
     href: https://www.merchante.com/
+  - type: filled
+    text: Talk to Sales
+    href: https://www.merchante.com/contact
 footer-links:
   linkedin: https://linkedin.com/company/merchante
 typography:
