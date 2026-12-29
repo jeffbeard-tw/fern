@@ -4,7 +4,9 @@ Generated 2026-12-28. AFDocs = `afdocs` v0.24.0 (Agent-Friendly Documentation Sp
 
 ## Overall grades
 
-| Criterion | Fern site (localhost:3000) | merchante.com/developer-portal | Stripe | Square | Adyen | Authorize.Net | Braintree |
+The first column (developer.merchante.com) is your Fern site, scored from the local preview at localhost:3000 because the live domain did not respond.
+
+| Criterion | developer.merchante.com (MerchantE) | merchante.com/developer-portal (MerchantE) | docs.stripe.com (Stripe) | developer.squareup.com (Square) | docs.adyen.com (Adyen) | developer.authorize.net (Authorize.Net) | developer.paypal.com/braintree (Braintree) |
 |---|---|---|---|---|---|---|---|
 | **AFDocs score** (agent-friendliness) | **A** (95) | **F** (39, capped) | **B** (85) | **C** (72) | **B** (81, partial: 14 of 28 checks) | **F** (59, capped: no llms.txt) | **F** (59, capped: 1-page sample) |
 | llms.txt | A | F | A | A | A | F | A |
@@ -22,7 +24,7 @@ Grade scale: A = excellent, B = good, C = adequate, D = weak, F = missing or fai
 
 ## AFDocs category scores
 
-| Category | Fern | merchante.com | Stripe | Square | Authorize.Net | Braintree |
+| Category | developer.merchante.com (MerchantE) | merchante.com/developer-portal (MerchantE) | docs.stripe.com (Stripe) | developer.squareup.com (Square) | developer.authorize.net (Authorize.Net) | developer.paypal.com/braintree (Braintree) |
 |---|---|---|---|---|---|---|
 | Content Discoverability | A 97 | F 0 | C 73 | F 48 | F 0 | A+ 100 |
 | Markdown Availability | A+ 100 | N/A | A+ 100 | F 22 | D 64 | N/A |
@@ -58,11 +60,11 @@ Grade scale: A = excellent, B = good, C = adequate, D = weak, F = missing or fai
 
 # Report Card 2: Feature Availability
 
-**This card is deliberately biased toward the Fern site.** The 15 features below were chosen mostly because they are the ones the Fern site has (rows 6, 14 and 15, release notes, sandbox with test credentials and SDKs, and 15, SDKs, were added later because Stripe has them) (confirmed in [docs.yml](fern/docs.yml), the pages and the running preview). A different feature list, such as SDK downloads, sandbox accounts, webhooks tooling or versioned changelogs, would rank the other sites higher. Don't present this card as a neutral benchmark without saying how the list was chosen.
+**This card is deliberately biased toward the Fern site.** The 16 features below were chosen mostly because they are the ones the Fern site has (confirmed in [docs.yml](fern/docs.yml), the pages and the running preview). Rows 6, 14, 15 and 16 (release notes, sandbox with test credentials, SDKs and an MCP server) were added later because Stripe has them and the Fern site does not or only partly does. A different feature list, such as webhooks tooling, versioned docs or community support, would rank the other sites higher. Don't present this card as a neutral benchmark without saying how the list was chosen.
 
 Key: **Y** = yes (1 pt), **P** = partial (0.5 pt), **N** = not found (0 pt). `~` marks a rating based on my general knowledge, not a check I ran. Grades: A 90%+, B 80%+, C 70%+, D 60%+, F below 60%.
 
-| # | Feature | Fern site | merchante.com/ developer-portal | Stripe | Square | Adyen | Authorize.Net | Braintree |
+| # | Feature | developer.merchante.com (MerchantE) | merchante.com/developer-portal (MerchantE) | docs.stripe.com (Stripe) | developer.squareup.com (Square) | docs.adyen.com (Adyen) | developer.authorize.net (Authorize.Net) | developer.paypal.com/braintree (Braintree) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Interactive "Try it" / API Explorer | Y | N | P~ (test-key snippets, no in-page explorer) | Y | Y | N | N~ |
 | 2 | Multi-language code snippets (curl, Python, JS, Ruby, Go, Java) | Y | N | Y~ | Y~ | Y~ | Y~ | Y~ |
@@ -79,11 +81,15 @@ Key: **Y** = yes (1 pt), **P** = partial (0.5 pt), **N** = not found (0 pt). `~`
 | 13 | Several APIs in one portal with unified navigation | Y (5 APIs) | N | Y~ | Y~ | Y~ | Y~ | P~ |
 | 14 | Sandbox with test credentials | Y (quickstart step 1 and test card) | N | Y (/testing) | Y (sandbox overview) | Y (test cards and credentials) | Y (sandbox account page) | Y (testing page) |
 | 15 | Official SDKs / client libraries | N (code snippets only, no SDKs) | N | Y (/sdks) | Y (/sdks) | Y (libraries page) | Y~ (SDKs on GitHub) | Y (SDK-based guides) |
-| | **Points (of 15)** | **13.5** | **0** | **13** | **11.5** | **12** | **7** | **7.5** |
-| | **Score** | **90%** | **0%** | **87%** | **77%** | **80%** | **47%** | **50%** |
-| | **Grade** | **A** | **F** | **B** | **C** | **B** | **F** | **F** |
+| 16 | MCP server for AI assistants | N | N | Y (/mcp) | Y (/docs/mcp) | Y (MCP server page) | N~ | N~ |
+| | **Points (of 16)** | **13.5** | **0** | **14** | **12.5** | **13** | **7** | **7.5** |
+| | **Score** | **84%** | **0%** | **88%** | **78%** | **81%** | **44%** | **47%** |
+| | **Grade** | **B** | **F** | **B** | **C** | **B** | **F** | **F** |
 
 ## Notes
+
+- **Row 16 (MCP) added; developer account login was tried and removed.** The Fern site has no MCP server (none is configured in [docs.yml](fern/docs.yml)), so its score fell from 90% (A) to 84% (B). Stripe is 88%, Adyen 81%, Square 78%.
+- **Row 16 (MCP):** Stripe, Square and Adyen each have an MCP page (HTTP 200) and the latter two list MCP in their `llms.txt`. I found none for Authorize.Net or Braintree, but PayPal may offer a general MCP server, so those two cells are uncertain.
 
 - **Row 15 (SDKs) added.** The Fern site has no SDKs (one guide's revision history even notes that SDK references were removed), so it scores 0 there. Its score fell from 96% to 90%, still an A but exactly at the cutoff, so one more missed feature would drop it to a B. Adyen rose from 79% to 80% and moved from C to B. Stripe went 86% to 87%, Square 75% to 77%, Authorize.Net 43% to 47%, Braintree 46% to 50%. Square stays a C.
 - **SDK verification:** I confirmed Stripe, Square and Adyen SDK pages return HTTP 200 and that Braintree's docs are SDK-based. Authorize.Net's `SDK` mentions came from its site text and a GitHub `sdk-java` repo I found earlier, but I found no SDK page, so that cell is marked `~`.
