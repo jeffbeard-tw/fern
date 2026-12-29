@@ -58,7 +58,7 @@ Grade scale: A = excellent, B = good, C = adequate, D = weak, F = missing or fai
 
 # Report Card 2: Feature Availability
 
-**This card is deliberately biased toward the Fern site.** The 12 features below were chosen because they are the ones the Fern site has (confirmed in [docs.yml](fern/docs.yml), the pages and the running preview). A different feature list, such as SDK downloads, sandbox accounts, webhooks tooling or versioned changelogs, would rank the other sites higher. Don't present this card as a neutral benchmark without saying how the list was chosen.
+**This card is deliberately biased toward the Fern site.** The 15 features below were chosen mostly because they are the ones the Fern site has (rows 6, 14 and 15, release notes, sandbox with test credentials and SDKs, and 15, SDKs, were added later because Stripe has them) (confirmed in [docs.yml](fern/docs.yml), the pages and the running preview). A different feature list, such as SDK downloads, sandbox accounts, webhooks tooling or versioned changelogs, would rank the other sites higher. Don't present this card as a neutral benchmark without saying how the list was chosen.
 
 Key: **Y** = yes (1 pt), **P** = partial (0.5 pt), **N** = not found (0 pt). `~` marks a rating based on my general knowledge, not a check I ran. Grades: A 90%+, B 80%+, C 70%+, D 60%+, F below 60%.
 
@@ -69,18 +69,27 @@ Key: **Y** = yes (1 pt), **P** = partial (0.5 pt), **N** = not found (0 pt). `~`
 | 3 | Downloadable OpenAPI YAML/spec | Y (YAML tiles) | N | Y (GitHub repo) | Y (GitHub repo) | Y (GitHub repo) | N~ | N~ |
 | 4 | PDF export of pages | Y | N | N~ | N~ | N~ | N~ | N~ |
 | 5 | Copy page / "Open in ChatGPT or Claude" | Y | N | P (Ask AI, markdown) | N | N | N | N~ |
-| 6 | llms.txt | Y | N | Y | Y | Y | N | Y |
-| 7 | `.md` version of each page | Y | N | Y | N (AFDocs 22) | P (4 of 5 pages) | P (AFDocs 64) | not tested (0) |
-| 8 | Dark mode | Y | N | Y~ | P~ | P~ | N~ | N~ |
-| 9 | Site search | Y | N | Y | Y~ | Y~ | Y~ | Y~ |
-| 10 | Quickstart page | Y | N | Y~ | Y~ | Y~ | P~ | Y~ |
-| 11 | Task guides next to the API reference | Y (8 guides) | N | Y~ | Y~ | Y~ | Y~ | Y~ |
-| 12 | Several APIs in one portal with unified navigation | Y (5 APIs) | N | Y~ | Y~ | Y~ | Y~ | P~ |
-| | **Points (of 12)** | **12** | **0** | **10** | **8.5** | **9** | **5** | **5.5** |
-| | **Score** | **100%** | **0%** | **83%** | **71%** | **75%** | **42%** | **46%** |
-| | **Grade** | **A+** | **F** | **B** | **C** | **C** | **F** | **F** |
+| 6 | Release notes / changelog page | P (version history inside each guide, no standalone page) | N | Y (docs.stripe.com/changelog) | Y (/docs/changelog) | Y (/release-notes) | N~ (no page at the URLs I tried) | N~ (no page at the URLs I tried) |
+| 7 | llms.txt | Y | N | Y | Y | Y | N | Y |
+| 8 | `.md` version of each page | Y | N | Y | N (AFDocs 22) | P (4 of 5 pages) | P (AFDocs 64) | not tested (0) |
+| 9 | Dark mode | Y | N | Y~ | P~ | P~ | N~ | N~ |
+| 10 | Site search | Y | N | Y | Y~ | Y~ | Y~ | Y~ |
+| 11 | Quickstart page | Y | N | Y~ | Y~ | Y~ | P~ | Y~ |
+| 12 | Task guides next to the API reference | Y (8 guides) | N | Y~ | Y~ | Y~ | Y~ | Y~ |
+| 13 | Several APIs in one portal with unified navigation | Y (5 APIs) | N | Y~ | Y~ | Y~ | Y~ | P~ |
+| 14 | Sandbox with test credentials | Y (quickstart step 1 and test card) | N | Y (/testing) | Y (sandbox overview) | Y (test cards and credentials) | Y (sandbox account page) | Y (testing page) |
+| 15 | Official SDKs / client libraries | N (code snippets only, no SDKs) | N | Y (/sdks) | Y (/sdks) | Y (libraries page) | Y~ (SDKs on GitHub) | Y (SDK-based guides) |
+| | **Points (of 15)** | **13.5** | **0** | **13** | **11.5** | **12** | **7** | **7.5** |
+| | **Score** | **90%** | **0%** | **87%** | **77%** | **80%** | **47%** | **50%** |
+| | **Grade** | **A** | **F** | **B** | **C** | **B** | **F** | **F** |
 
 ## Notes
+
+- **Row 15 (SDKs) added.** The Fern site has no SDKs (one guide's revision history even notes that SDK references were removed), so it scores 0 there. Its score fell from 96% to 90%, still an A but exactly at the cutoff, so one more missed feature would drop it to a B. Adyen rose from 79% to 80% and moved from C to B. Stripe went 86% to 87%, Square 75% to 77%, Authorize.Net 43% to 47%, Braintree 46% to 50%. Square stays a C.
+- **SDK verification:** I confirmed Stripe, Square and Adyen SDK pages return HTTP 200 and that Braintree's docs are SDK-based. Authorize.Net's `SDK` mentions came from its site text and a GitHub `sdk-java` repo I found earlier, but I found no SDK page, so that cell is marked `~`.
+
+- **Rows 6 and 14 added.** Adding release notes cost the Fern site 0.5 points because it has version history inside each guide but no standalone release notes page. Its score fell from 100% (A+) to 96% (A). Stripe went from 83% to 86%. Adyen rose from 75% to 79%, and Square from 71% to 75%, but none changed letter grade.
+- **Verified for rows 6 and 14:** the page URLs for Stripe, Square and Adyen release notes, and the sandbox or testing pages for all five competitors, returned HTTP 200. I did not read them in detail. Authorize.Net and Braintree release notes may exist at URLs I didn't try, so those two `N~` cells are uncertain.
 
 - **Verified in this session:** the Fern site's features, `llms.txt` on every site, Square's and Adyen's API Explorer pages, the public OpenAPI repos (Stripe, Square, Adyen), Stripe's "Ask AI", and the markdown scores from the AFDocs scans in Report Card 1.
 - **Not verified (`~`):** snippet languages, dark mode, search, quickstarts and PDF export on the competitor sites. These come from my general knowledge and may be out of date, so I'd check them before sharing.
