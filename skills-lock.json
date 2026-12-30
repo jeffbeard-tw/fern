@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "fern-docs": {
+      "commit": "49174353fd276a5ba96e46355a446287258cf4b6",
+      "computedHash": "2142ba56aa11031b25ac0ad60a8a5a7e1928a8586f50dac658ced38d2299282c",
+      "skillPath": "skills/fern-docs/SKILL.md",
+      "source": "fern-api/skills",
+      "sourceType": "github"
+    },
+    "fern-sdks": {
+      "commit": "49174353fd276a5ba96e46355a446287258cf4b6",
+      "computedHash": "b8b7a9e1f88baaf2caeabf993c61db356ed1caf9707ae9406cc7a68bb2aa40e4",
+      "skillPath": "skills/fern-sdks/SKILL.md",
+      "source": "fern-api/skills",
+      "sourceType": "github"
+    },
+    "fern-spec": {
+      "commit": "49174353fd276a5ba96e46355a446287258cf4b6",
+      "computedHash": "f84755a9d44c5c6a306b9b4be283ce6b8d83f61d2d4dc930a5556b88f600e900",
+      "skillPath": "skills/fern-spec/SKILL.md",
+      "source": "fern-api/skills",
+      "sourceType": "github"
+    },
+    "fern-workflows": {
+      "commit": "49174353fd276a5ba96e46355a446287258cf4b6",
+      "computedHash": "61b51b209fa9a680c899d11a0fd4bfb68f5ae03984be94a3b0feea0afff4eea7",
+      "skillPath": "skills/fern-workflows/SKILL.md",
+      "source": "fern-api/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
