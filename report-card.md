@@ -2,33 +2,33 @@
 
 ## Developer Documentation Feature Report Card
 
-| # | Feature | developer.merchante | Stripe | Square | Adyen | Authorize.Net | Braintree | Payabli | Razorpay | 2Checkout/Verifone | Payscout | MerchantE.com |
+| # | Feature | Stripe | **developer.merchante** | Square | Adyen | Payabli | 2Checkout/Verifone | Razorpay | Authorize.Net | Braintree | Payscout | **MerchantE.com** |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  | Overall Grade | B | A | B | B | F | F | B | C | B | F | F |
-| 1 | Interactive "Try it" / API Explorer | Y | Y | Y | Y | N | N | Y | N | Y | N | N |
-| 2 | Multi-language code snippets (curl, Python, JS, Ruby, Go, Java) | Y | Y | Y | Y | Y | Y | Y | Y | P | P | N |
-| 3 | Downloadable OpenAPI YAML/spec | Y | Y | Y | Y | N | N | Y | N | Y | N | N |
-| 4 | PDF export of pages | Y | N | N | N | N | N | N | N | N | N | Y |
-| 5 | Copy page / "Open in ChatGPT or Claude" | Y | Y | N | N | N | N | Y | Y | Y | N | N |
-| 6 | **MCP server** | **N** | Y | Y | Y | N | N | **Y** | **Y** | **Y** | N | N |
-| 7 | Site search | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | N |
-| 8 | Quickstart page | Y | Y | Y | Y | P | Y | Y | P | Y | N | N |
-| 9 | Task guides next to the API reference | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | N |
-| 10 | Several APIs in one portal with unified navigation | Y | Y | Y | Y | Y | P | P | Y | Y | P | N |
-| 11 | Sandbox with test credentials | Y* | Y | Y | Y | Y | Y | Y | Y | Y | Y | N |
-| 12 | **Release notes** | **N** | Y | Y | Y | N | N | **Y** | **Y** | **Y** | N | N |
+|  | Overall Grade | A | **B** | B | B | B | B | C | F | F | F | **F** |
+| 1 | Interactive "Try it" / API Explorer | Y | **Y** | Y | Y | Y | Y | N | N | N | N | **N** |
+| 2 | Multi-language code snippets (curl, Python, JS, Ruby, Go, Java) | Y | **Y** | Y | Y | Y | P | Y | Y | Y | P | **N** |
+| 3 | Downloadable OpenAPI YAML/spec | Y | **Y** | Y | Y | Y | Y | N | N | N | N | **N** |
+| 4 | PDF export of pages | N | **Y** | N | N | N | N | N | N | N | N | **Y** |
+| 5 | Copy page / "Open in ChatGPT or Claude" | Y | **Y** | N | N | Y | Y | Y | N | N | N | **N** |
+| 6 | **MCP server** | Y | **N** | Y | Y | **Y** | **Y** | **Y** | N | N | N | **N** |
+| 7 | Site search | Y | **Y** | Y | Y | Y | Y | Y | Y | Y | Y | **N** |
+| 8 | Quickstart page | Y | **Y** | Y | Y | Y | Y | P | P | Y | N | **N** |
+| 9 | Task guides next to the API reference | Y | **Y** | Y | Y | Y | Y | Y | Y | Y | Y | **N** |
+| 10 | Several APIs in one portal with unified navigation | Y | **Y** | Y | Y | P | Y | Y | Y | P | P | **N** |
+| 11 | Sandbox with test credentials | Y | **Y**\* | Y | Y | Y | Y | Y | Y | Y | Y | **N** |
+| 12 | **Release notes** | Y | **N** | Y | Y | **Y** | **Y** | **Y** | N | N | N | **N** |
 
 ## AI Agent Discovery Report Card 
 
 **AFDocs score** (agent-friendliness)
 
-| Criterion | developer.merchante | Stripe | Square | Adyen | Authorize.Net | Braintree | Payabli | Razorpay | 2Checkout/Verifone | Payscout | MerchantE.com |
+| Criterion | **developer.merchante** | Stripe | Payabli | Razorpay | 2Checkout/Verifone | Square | Adyen | Braintree | Authorize.Net | Payscout | **MerchantE.com** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Overall Grade** | A | A | B | B | D | C | A | A | A | F | F |
-| llms.txt | A | A | A | A | F | A | A | A | A | F | F |
-| Markdown / `.md` pages | A | A | A | C | D | n/a | A | A | A | F | F |
-| Server-rendered content | A | A | A | A | A | n/a | A | A | A | A | F |
-| Content negotiation (`Accept: text/markdown`) | A | A | F | F | F | F | A | A | A | F | F |
+| **Overall Grade** | **A** | A | A | A | A | B | B | C | D | F | **F** |
+| llms.txt | **A** | A | A | A | A | A | A | A | F | F | **F** |
+| Markdown / `.md` pages | **A** | A | A | A | A | A | C | n/a | D | F | **F** |
+| Server-rendered content | **A** | A | A | A | A | A | A | n/a | A | A | **F** |
+| Content negotiation (`Accept: text/markdown`) | **A** | A | A | A | A | F | F | F | F | F | **F** |
 
 ## Testing needed
 
@@ -50,6 +50,7 @@ developer.merchante.com has three sections:
 - **Add short summaries to the top of long guides.** A three-line "what this covers and who it's for" summary with links to the main sections helps readers scan and puts key content first for agents.(**Possible**)
 - **Split the longest guides into shorter pages.** The Payment Gateway guide is about 3,500 lines and AFDocs failed the site on page size, so breaking each long guide into a few focused pages helps both readers and AI agents. (**Possible**)
 - **Add an MCP server page or a short "Use with AI" page.** Stripe, Square and Adyen offer an MCP server, and a short page explaining how to use the docs with an AI assistant would close that gap.  (**Possible, future release**)
+- **Add Payabli card testing pages** https://docs.payabli.com/guides/test-accounts-reference (Payabli also uses Fern, so they are a good model)
 - **Fix the llms.txt and markdown warnings.** The llms.txt file has no H1 heading and the markdown pages use root-relative links, both of which AFDocs flagged. ~~**Not fixable**~~
 - **Darken the light-mode accent color.** The accent `#1F8F6B` measured 3.76:1 contrast on the light background, so a darker green (now `#17745A`) meets the 4.5:1 WCAG AA target for text and links. ~~**Done**~~
 - **Group the guide cards.** Grouping the eight guides under short headings (Payments, Reporting and account tools, Partners and onboarding) makes the guides page easier to scan. ~~**Done**~~
